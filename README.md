@@ -1,0 +1,1 @@
+# jiajing-travel-assets
