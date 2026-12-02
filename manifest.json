@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "阿昌旅行社-紐西蘭",
+  "short_name": "昌在紐西蘭",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6efe2",
+  "theme_color": "#3b4d3b",
+  "icons": [
+    {
+      "src": "./NZ-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./NZ-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
