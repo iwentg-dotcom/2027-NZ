@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>跨海轉機與行李直掛攻略｜2027 紐西蘭親子自駕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wool: #faf7f0;
+      --wool-card: #fffdf9;
+      --wool-warm: #f3ede0;
+      --fern-deep: #2d5a43;
+      --fern-mid: #4a7c5f;
+      --fern-soft: #e6efe9;
+      --lake-deep: #2b5468;
+      --lake-mid: #487991;
+      --lake-soft: #e5eff4;
+      --ochre: #c88a36;
+      --ochre-soft: #fbf3e4;
+      --berry: #b84a4a;
+      --berry-soft: #f9ebeb;
+      --ink: #2c3531;
+      --ink-muted: #5e6b64;
+      --border: #e2dacb;
+      --shadow: 0 4px 14px rgba(45, 90, 67, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--wool);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(74, 124, 95, 0.07) 0%, transparent 42%),
+        radial-gradient(circle at 88% 24%, rgba(72, 121, 145, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 20% 82%, rgba(200, 138, 54, 0.06) 0%, transparent 40%);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 48px;
+    }
+
+    /* 頂部繪本風橫幅 */
+    .hero {
+      background: linear-gradient(135deg, var(--fern-deep) 0%, var(--lake-deep) 100%);
+      color: var(--wool);
+      padding: 24px 20px 28px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 6px 20px rgba(43, 84, 104, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -24px;
+      bottom: -24px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(250, 247, 240, 0.14) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .back-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(250, 247, 240, 0.16);
+      color: var(--wool);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 247, 240, 0.28);
+      backdrop-filter: blur(4px);
+    }
+
+    .date-badge {
+      font-size: 12px;
+      background: rgba(200, 138, 54, 0.9);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 13.5px;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 16px 0;
+    }
+
+    /* 黃金原則提示卡 */
+    .rule-banner {
+      background: var(--ochre-soft);
+      border: 1.5px dashed var(--ochre);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .rule-title {
+      font-weight: 700;
+      color: #8c5a18;
+      font-size: 14.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .rule-banner p {
+      font-size: 13.5px;
+      color: #5c421d;
+    }
+
+    /* 區塊標題 */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 22px 0 12px;
+    }
+
+    .section-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--fern-deep);
+      color: var(--wool);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .section-icon.lake {
+      background: var(--lake-deep);
+    }
+
+    .section-header h2 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 17.5px;
+      color: var(--fern-deep);
+    }
+
+    .section-header h2.lake-text {
+      color: var(--lake-deep);
+    }
+
+    /* 步驟卡片 */
+    .step-card {
+      background: var(--wool-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .step-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fern-deep);
+      background: var(--fern-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .step-num.lake {
+      color: var(--lake-deep);
+      background: var(--lake-soft);
+    }
+
+    .step-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .step-card p, .step-card li {
+      font-size: 13.8px;
+      color: var(--ink-muted);
+    }
+
+    .step-card ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .step-card li {
+      margin-bottom: 4px;
+    }
+
+    /* 行李條視覺模擬卡 */
+    .tag-demo {
+      background: var(--wool-warm);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tag-route {
+      font-family: monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--lake-deep);
+      letter-spacing: 0.5px;
+    }
+
+    .tag-desc {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* 英文話術小卡（可一鍵複製/放大） */
+    .phrase-box {
+      background: var(--lake-soft);
+      border-left: 4px solid var(--lake-deep);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .phrase-en {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--lake-deep);
+      margin-bottom: 4px;
+    }
+
+    .phrase-zh {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .copy-btn {
+      margin-top: 8px;
+      background: var(--lake-deep);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* 互動式行前檢查清單 */
+    .checklist-card {
+      background: var(--wool-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      cursor: pointer;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--fern-deep);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .check-text {
+      font-size: 14px;
+      color: var(--ink);
+      transition: opacity 0.2s;
+    }
+
+    .check-item input:checked + .check-text {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    /* 緊急提醒卡 */
+    .alert-card {
+      background: var(--berry-soft);
+      border: 1px solid rgba(184, 74, 74, 0.25);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+
+    .alert-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--berry);
+      margin-bottom: 4px;
+    }
+
+    .alert-card p {
+      font-size: 13px;
+      color: #5e2a2a;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 26px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="back-bar">
+      <a href="index.html" class="back-btn" onclick="if(history.length>1){history.back();return false;}">← 返回行程表</a>
+      <span class="date-badge">返程轉機小抄</span>
+    </div>
+    <h1>🧳 跨海轉機與行李直掛攻略</h1>
+    <p>紐西蘭 → 澳洲轉機 → 國泰航空返抵高雄小港 (KHH)</p>
+  </header>
+
+  <main class="container">
+
+    <!-- 核心原則 -->
+    <section class="rule-banner">
+      <div class="rule-title">💡 行李直掛黃金原則（一句話看懂）</div>
+      <p><strong>「同一個訂位代號（聯程票）」＝ 幾乎都能直掛到底；「分開兩張票買」＝ 看航空公司之間是否有行李互轉協議（Interline），且必須主動請地勤操作！</strong></p>
+    </section>
+
+    <!-- 第一部分：出發報到櫃檯 -->
+    <div class="section-header">
+      <div class="section-icon">1</div>
+      <h2>第一站：紐西蘭機場報到櫃檯</h2>
+    </div>
+
+    <div class="step-card">
+      <div class="step-top">
+        <span class="step-num">STEP 1 · 準備文件</span>
+      </div>
+      <h3>把「所有航段」的電子機票印出來或截圖</h3>
+      <p>如果是分開購買的機票，光報訂位代號地勤系統不會自動跳出下一段。請事先把<strong>國泰航空（SYD → HKG → KHH）的訂位代號與電子機票號碼（160 開頭）</strong>存在手機相簿最上方。</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-top">
+        <span class="step-num">STEP 2 · 櫃檯溝通</span>
+      </div>
+      <h3>直接出示這張話術卡給地勤看</h3>
+      <p>託運時主動詢問是否能將行李直掛（Check-through）至最終目的地 <strong>Kaohsiung (KHH)</strong>：</p>
+      <div class="phrase-box">
+        <div class="phrase-en" id="phrase1">"Hi, we have an onward flight with Cathay Pacific to Kaohsiung (KHH). Could you please check our bags all the way through to KHH?"</div>
+        <div class="phrase-zh">你好，我們後面有接國泰航空飛往高雄（KHH）的班機，請問可以幫我們把行李直掛到高雄嗎？</div>
+        <button class="copy-btn" onclick="copyPhrase('phrase1', this)">📋 複製英文給地勤看</button>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-top">
+        <span class="step-num">STEP 3 · 現場驗收</span>
+      </div>
+      <h3>離開櫃檯前，務必核對「行李條最終代碼」</h3>
+      <p>地勤印出行李貼條收據（Baggage Tag Receipt）時，第一時間看最上面的目的地代碼：</p>
+      <div class="tag-demo">
+        <div>
+          <div class="tag-route">✅ 最終站顯示：KHH</div>
+          <div class="tag-desc">代表直掛成功！轉機時不用領行李、不用入境澳洲。</div>
+        </div>
+      </div>
+      <div class="tag-demo" style="margin-top:8px; background:#f9ebeb; border-color:rgba(184,74,74,0.25);">
+        <div>
+          <div class="tag-route" style="color:var(--berry);">⚠️ 最終站只顯示：SYD（或轉機點）</div>
+          <div class="tag-desc">代表無法直掛！抵達轉機機場後必須<strong>先入境領行李 → 走轉機/出境大廳重新託運</strong>（需預留至少 3 小時）。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第二部分：澳洲中轉機場 -->
+    <div class="section-header">
+      <div class="section-icon lake">2</div>
+      <h2 class="lake-text">第二站：澳洲機場轉機流程</h2>
+    </div>
+
+    <div class="step-card">
+      <div class="step-top">
+        <span class="step-num lake">情況 A · 行李已直掛 KHH</span>
+      </div>
+      <h3>走「International Transfers」紫色/綠色轉機通道</h3>
+      <ul>
+        <li>下機後<strong>不要跟著「Baggage Claim / Arrivals」走</strong>，抬頭找 <strong>International Transfers（國際轉機）</strong> 指標。</li>
+        <li>隨身行李需再過一次轉機安檢（<strong>注意：紐西蘭買的超過 100ml 液體、蜂蜜、保養品務必在第一段就放託運！</strong>）。</li>
+        <li>若第一段櫃檯沒印出國泰登機證，直接前往<strong>國泰航空登機門（Gate）或中轉櫃檯（Transfer Desk）</strong>，出示護照與紐西蘭給的「行李條收據」讓地勤掃描登記行李號碼，這步非常重要，沒登記行李可能會留在原地！</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-top">
+        <span class="step-num lake">情況 B · 無法直掛（分開購票）</span>
+      </div>
+      <h3>入境提領行李 → 搭航廈接駁 → 重新報到</h3>
+      <ul>
+        <li><strong>澳洲簽證提醒</strong>：只要必須入境領行李，大人與小孩都必須事先辦好<strong>澳洲 ETA 電子簽證</strong>（透過 AustralianETA App 申請）。</li>
+        <li>領完行李過海關後，依指標前往國際線出境大廳（T1）找國泰航空（Cathay Pacific）櫃檯重新掛行李。</li>
+      </ul>
+    </div>
+
+    <!-- 第三部分：隨身物品與親子防呆清單 -->
+    <div class="section-header">
+      <div class="section-icon">3</div>
+      <h2>親子轉機隨身檢查清單（點擊可打勾）</h2>
+    </div>
+
+    <div class="checklist-card">
+      <label class="check-item">
+        <input type="checkbox" id="chk1" onchange="saveChecks()">
+        <span class="check-text"><strong>蜂蜜與液體全進託運</strong>：麥蘆卡蜂蜜（Manuka Honey）、果醬、超過 100ml 乳液/防曬，在紐西蘭報到時就全部塞進大行李箱，轉機安檢才不會被沒收。</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="chk2" onchange="saveChecks()">
+        <span class="check-text"><strong>行動電源與備用電池全隨身</strong>：相機電池、兒童平板、行動電源嚴禁託運。</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="chk3" onchange="saveChecks()">
+        <span class="check-text"><strong>隨身備用衣物一套</strong>：大人小孩各帶一套輕便換洗衣物＋薄外套放登機箱，萬一跨海轉機行李延誤也不慌張。</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="chk4" onchange="saveChecks()">
+        <span class="check-text"><strong>行李條收據拍照存檔</strong>：在紐西蘭拿到貼在登機證背面的行李貼紙時，立刻手機拍一張清晰特寫。</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="chk5" onchange="saveChecks()">
+        <span class="check-text"><strong>（若需入境澳洲）確認全家 ETA 已核准</strong>：出發前在 App 內確認 4 人狀態皆為 Granted。</span>
+      </label>
+    </div>
+
+    <div class="alert-card">
+      <div class="alert-title">📌 最後一哩路提醒（香港 HKG → 高雄 KHH）</div>
+      <p>國泰航空「雪梨 → 香港 → 高雄」屬於同一家航空聯程，只要在雪梨掛上國泰行李條，香港轉機<strong>百分之百自動直掛回高雄小港</strong>，在香港只需要過轉機安檢、逛免稅店等登機即可！</p>
+    </div>
+
+    <div class="footer-note">
+      阿昌旅行社｜2027 紐西蘭親子自駕專屬手冊
+    </div>
+
+  </main>
+
+  <script>
+    function copyPhrase(elementId, btn) {
+      const text = document.getElementById(elementId).innerText.replace(/^"|"$/g, '');
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '✅ 已複製！可直接貼上或出示';
+        btn.style.background = '#2d5a43';
+        setTimeout(() => {
+          btn.innerText = orig;
+          btn.style.background = '';
+        }, 2000);
+      });
+    }
+
+    function saveChecks() {
+      const state = {};
+      document.querySelectorAll('.checklist-card input[type="checkbox"]').forEach(cb => {
+        state[cb.id] = cb.checked;
+      });
+      localStorage.setItem('nz_transit_checks_2027', JSON.stringify(state));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem('nz_transit_checks_2027') || '{}');
+        Object.keys(saved).forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.checked = saved[id];
+        });
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
