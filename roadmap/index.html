@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+  <title>南島自駕路線卡</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --card: #fffdf9;
+      --fern: #365d4b;
+      --lake: #426f82;
+      --gold: #d99b38;
+      --ink: #243833;
+      --muted: #68766f;
+      --line: #d9e0da;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "PingFang TC", "Noto Sans TC", -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 28px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(255, 253, 249, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #edf5f0;
+      color: var(--fern);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid #c9dbcf;
+      white-space: nowrap;
+    }
+    .route-select {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+    .header-title {
+      text-align: center;
+      margin: 4px 0 12px;
+    }
+    .kicker {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--lake);
+      font-weight: 800;
+    }
+    .header-title h1 {
+      margin: 4px 0 2px;
+      font-size: 20px;
+      color: var(--fern);
+    }
+    .sync-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    /* 書籤快捷列 */
+    .bookmark-bar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .bookmark-bar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--fern);
+      margin-bottom: 8px;
+    }
+    .bookmark-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .bm-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #e6c68a;
+      background: #fff6e5;
+      color: #7c5315;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .bm-chip.active {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+    /* 主閱讀卡片 */
+    .viewer-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(54, 93, 75, 0.08);
+    }
+    .viewer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .page-counter {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .star-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid #d5dcd7;
+      background: #f4f7f5;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .star-btn.starred {
+      background: #fff3d6;
+      border-color: var(--gold);
+      color: #8a5600;
+    }
+    .img-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #e9eee9;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .img-stage img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    .zoom-tip {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    /* 備註區 */
+    .note-editor {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .note-editor input {
+      flex: 1;
+      padding: 8px 11px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+    .note-editor button {
+      padding: 8px 13px;
+      border-radius: 11px;
+      border: 0;
+      background: var(--lake);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    /* 翻頁控制 */
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .page-btn {
+      flex: 1;
+      padding: 13px 10px;
+      border-radius: 999px;
+      border: 0;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-prev {
+      background: #dce5e0;
+      color: var(--ink);
+    }
+    .btn-next {
+      background: var(--fern);
+      color: #fff;
+    }
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .jump-box {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .jump-box input {
+      width: 58px;
+      padding: 9px 6px;
+      text-align: center;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    /* 全螢幕放大檢視 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      background: rgba(15, 24, 21, 0.94);
+      overflow: auto;
+      padding: 16px;
+    }
+    .lightbox.open {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox img {
+      max-width: none;
+      width: 150vw;
+      height: auto;
+      border-radius: 8px;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 101;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(255,255,255,0.9);
+      color: #111;
+      font-weight: 900;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a id="back-app-link" class="back-btn" href="#">↩ 回行程 App</a>
+    <select id="route-select" class="route-select" onchange="changeRoute(this.value)"></select>
+  </div>
+
+  <div class="wrap">
+    <div class="header-title">
+      <div class="kicker">SOUTH ISLAND ROADBOOK</div>
+      <h1 id="route-title">自駕路線卡</h1>
+      <div class="sync-hint" id="sync-status">正在從 Google Sheet 同步書籤...</div>
+    </div>
+
+    <!-- 已標記重點頁快速跳轉 -->
+    <div class="bookmark-bar">
+      <div class="bookmark-bar-head">
+        <span>⭐ 已標記重點頁（兩支手機同步）</span>
+        <span id="bm-count">0 頁</span>
+      </div>
+      <div class="bookmark-chips" id="bookmark-chips">
+        <span style="font-size:12px; color:var(--muted);">尚未標記，看到重要路口可按下方「標記重點」</span>
+      </div>
+    </div>
+
+    <div class="viewer-card">
+      <div class="viewer-meta">
+        <div class="page-counter" id="page-counter">第 1 張 / 1 張</div>
+        <button type="button" id="star-btn" class="star-btn" onclick="toggleCurrentBookmark()">☆ 標記重點</button>
+      </div>
+
+      <div class="img-stage" id="img-stage">
+        <img id="slide-img" alt="路線圖解" onclick="openLightbox()">
+      </div>
+      <div class="zoom-tip">點圖片可放大查看街景箭頭・也可左右滑動翻頁</div>
+
+      <!-- 當頁重點備註（選填） -->
+      <div class="note-editor">
+        <input type="text" id="page-note-input" placeholder="為這頁加註短提醒（例：單線橋讓對向車）">
+        <button type="button" id="save-note-btn" onclick="saveCurrentNote()">儲存重點</button>
+      </div>
+
+      <div class="nav-controls">
+        <button type="button" id="prev-btn" class="page-btn btn-prev" onclick="stepPage(-1)">← 上一張</button>
+        <div class="jump-box">
+          <span>跳至</span>
+          <input type="number" id="jump-input" min="1" onchange="jumpToPage(this.value)">
+        </div>
+        <button type="button" id="next-btn" class="page-btn btn-next" onclick="stepPage(1)">下一張 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 點圖放大視窗 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" onclick="closeLightbox()">✕ 關閉放大</button>
+    <img id="lightbox-img" alt="放大路線圖解">
+  </div>
+
+  <script>
+    // ================= 這裡填入你們的設定 =================
+    const CONFIG = {
+      // 1. 貼上你的 GAS Web App 部署網址（結尾為 /exec）
+      gasUrl: 'https://script.google.com/macros/s/AKfycbz9gqhM__2vj_dy_LvcKbAsF70LPhmMikgX3QqdWDyZiHxik0g_rJhXxFglvp-vwsRz/exec',
+      // 2. 貼上你的旅行手札 App 網址（點左上角返回時會跳過去）
+      appUrl: 'https://iwentg-dotcom.github.io/2027-NZ/',
+      // 3. 檔名三位數補零（001.jpg），若無補零請改成 1
+      padLength: 3,
+      ext: 'jpg',
+      // 4. 九條路線設定（folder 對應 2027-NZ/roadmap/<folder>/）
+      routes: {
+        'ZQN1-1': { title: '🚗 ZQN1-1 路線圖解', total: 62 },
+        'ZQN1-2': { title: '🚗 ZQN1-2 路線圖解', total: 96 },
+        'ZQN1-3': { title: '🚗 ZQN1-3 路線圖解', total: 49 },
+	'ZQN1-4': { title: '🚗 ZQN1-4 路線圖解', total: 231 },
+	'ZQN1-5': { title: '🚗 ZQN1-5 路線圖解', total: 323 },
+	'ZQN1-6': { title: '🚗 ZQN1-6 路線圖解', total: 158 },
+	'ZQN1-7': { title: '🚗 ZQN1-7 路線圖解', total: 233 },
+	'ZQN1-8': { title: '🚗 ZQN1-8 路線圖解', total: 142 },
+	'ZQN1-9': { title: '🚗 ZQN1-9 路線圖解', total: 34 }
+
+        // 其餘路線上傳完後照上面格式往下加即可
+      }
+    };
+
+    let currentRoute = 'ZQN1-1';
+    let currentPage = 1;
+    let bookmarks = []; // [{ route, page, note }]
+
+    function init() {
+      document.getElementById('back-app-link').href = CONFIG.appUrl;
+
+      const params = new URLSearchParams(window.location.search);
+      const reqRoute = params.get('route');
+      const reqPage = parseInt(params.get('page'), 10);
+
+      const routeKeys = Object.keys(CONFIG.routes);
+      currentRoute = (reqRoute && CONFIG.routes[reqRoute]) ? reqRoute : routeKeys[0];
+      const maxP = CONFIG.routes[currentRoute].total;
+      currentPage = (!isNaN(reqPage) && reqPage >= 1 && reqPage <= maxP) ? reqPage : 1;
+
+      const sel = document.getElementById('route-select');
+      sel.innerHTML = routeKeys.map(k =>
+        `<option value="${k}" ${k === currentRoute ? 'selected' : ''}>${CONFIG.routes[k].title}</option>`
+      ).join('');
+
+      bindSwipe();
+      renderPage();
+      loadBookmarksFromSheet();
+    }
+
+    function changeRoute(newRoute) {
+      currentRoute = newRoute;
+      currentPage = 1;
+      updateUrlQuery();
+      renderPage();
+      loadBookmarksFromSheet();
+    }
+
+    function updateUrlQuery() {
+      const url = new URL(window.location.href);
+      url.searchParams.set('route', currentRoute);
+      url.searchParams.set('page', currentPage);
+      window.history.replaceState({}, '', url);
+    }
+
+    function getImageUrl(route, page) {
+      const numStr = String(page).padStart(CONFIG.padLength, '0');
+      return `./${route}/${numStr}.${CONFIG.ext}`;
+    }
+
+    function renderPage() {
+      const info = CONFIG.routes[currentRoute];
+      const total = info.total;
+      document.getElementById('route-title').textContent = info.title;
+      document.getElementById('page-counter').textContent = `第 ${currentPage} 張 / ${total} 張`;
+      document.getElementById('jump-input').value = currentPage;
+      document.getElementById('jump-input').max = total;
+
+      document.getElementById('prev-btn').disabled = currentPage <= 1;
+      document.getElementById('next-btn').disabled = currentPage >= total;
+
+      const imgSrc = getImageUrl(currentRoute, currentPage);
+      document.getElementById('slide-img').src = imgSrc;
+      document.getElementById('lightbox-img').src = imgSrc;
+
+      // 預載下一張讓翻頁更順
+      if (currentPage < total) {
+        const preload = new Image();
+        preload.src = getImageUrl(currentRoute, currentPage + 1);
+      }
+
+      renderBookmarkState();
+    }
+
+    function renderBookmarkState() {
+      const found = bookmarks.find(b => b.page === currentPage);
+      const starBtn = document.getElementById('star-btn');
+      const noteInput = document.getElementById('page-note-input');
+
+      if (found) {
+        starBtn.classList.add('starred');
+        starBtn.textContent = '⭐ 已標記重點';
+        noteInput.value = found.note || '';
+      } else {
+        starBtn.classList.remove('starred');
+        starBtn.textContent = '☆ 標記重點';
+        noteInput.value = '';
+      }
+
+      const chipsEl = document.getElementById('bookmark-chips');
+      document.getElementById('bm-count').textContent = `${bookmarks.length} 頁`;
+
+      if (bookmarks.length === 0) {
+        chipsEl.innerHTML = `<span style="font-size:12px; color:var(--muted);">尚未標記，看到重要路口可按下方「標記重點」</span>`;
+      } else {
+        chipsEl.innerHTML = bookmarks.map(b => {
+          const activeCls = b.page === currentPage ? 'active' : '';
+          const label = b.note ? `P.${b.page} ${b.note}` : `第 ${b.page} 張`;
+          return `<button type="button" class="bm-chip ${activeCls}" onclick="jumpToPage(${b.page})">${escapeHtml(label)}</button>`;
+        }).join('');
+      }
+    }
+
+    function stepPage(delta) {
+      const total = CONFIG.routes[currentRoute].total;
+      const next = currentPage + delta;
+      if (next < 1 || next > total) return;
+      currentPage = next;
+      updateUrlQuery();
+      renderPage();
+    }
+
+    function jumpToPage(val) {
+      const total = CONFIG.routes[currentRoute].total;
+      const p = parseInt(val, 10);
+      if (isNaN(p) || p < 1 || p > total) return;
+      currentPage = p;
+      updateUrlQuery();
+      renderPage();
+    }
+
+    // ================= 與 Google Sheet 同步書籤 =================
+    async function loadBookmarksFromSheet() {
+      const statusEl = document.getElementById('sync-status');
+      statusEl.textContent = '正在同步雲端書籤...';
+      try {
+        const res = await fetch(`${CONFIG.gasUrl}?action=getBookmarks&route=${encodeURIComponent(currentRoute)}`);
+        const json = await res.json();
+        if (json && json.ok) {
+          bookmarks = json.bookmarks || [];
+          renderBookmarkState();
+          statusEl.textContent = '☁ 已與 Google Sheet 同步（兩支手機共用）';
+        } else {
+          statusEl.textContent = '書籤讀取失敗，請檢查 GAS 網址';
+        }
+      } catch (err) {
+        statusEl.textContent = '暫時無法連線同步書籤';
+      }
+    }
+
+    async function toggleCurrentBookmark() {
+      const exists = bookmarks.some(b => b.page === currentPage);
+      const note = document.getElementById('page-note-input').value.trim();
+      await syncBookmarkAction({
+        action: 'toggleBookmark',
+        route: currentRoute,
+        page: currentPage,
+        note: note,
+        remove: exists
+      });
+    }
+
+    async function saveCurrentNote() {
+      const note = document.getElementById('page-note-input').value.trim();
+      await syncBookmarkAction({
+        action: 'toggleBookmark',
+        route: currentRoute,
+        page: currentPage,
+        note: note,
+        remove: false
+      });
+    }
+
+    async function syncBookmarkAction(payload) {
+      const statusEl = document.getElementById('sync-status');
+      statusEl.textContent = '正在儲存書籤至 Google Sheet...';
+      try {
+        const res = await fetch(CONFIG.gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (json && json.ok) {
+          bookmarks = json.bookmarks || [];
+          renderBookmarkState();
+          statusEl.textContent = '✔ 已儲存至 Google Sheet（另一支手機重整即可看到）';
+        }
+      } catch (err) {
+        statusEl.textContent = '儲存失敗，請確認網路連線';
+      }
+    }
+
+    // 手機左右滑動翻頁
+    function bindSwipe() {
+      const stage = document.getElementById('img-stage');
+      let startX = 0;
+      stage.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', e => {
+        const diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 45) {
+          stepPage(diff < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
+
+    function openLightbox() {
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    init();
+  </script>
+</body>
+</html>
